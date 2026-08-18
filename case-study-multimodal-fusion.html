@@ -1,0 +1,133 @@
+---
+layout: casestudy
+title: "Multimodal Trial-Eligibility Fusion | BARTEK LLC"
+description: "Case study: one pipeline that fuses any mix of imaging modalities (OCT, pathology WSI, CT) into a single, explainable trial-eligibility read, with a missing-modality mask and modality dropout so it works on sparse, unpaired clinical data."
+---
+
+<section class="cs-hero">
+    <div class="container">
+        <nav class="cs-breadcrumb" aria-label="breadcrumb">
+            <a href="/#portfolio"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+        </nav>
+        <div class="cs-hero-inner">
+            <span class="cs-tag">Working Demo &mdash; Multimodal AI for Trials</span>
+            <h1 class="cs-title">Multimodal Trial-Eligibility Fusion</h1>
+            <p class="cs-subtitle">One pipeline takes any mix of a patient's imaging, OCT, pathology whole-slide, CT, and returns a single, explainable eligibility read. Missing modalities are handled by design, so no fully-paired dataset is required.</p>
+            <div class="cs-meta-row">
+                <span class="cs-meta-chip"><i class="fa-solid fa-layer-group"></i> Multimodal Fusion</span>
+                <span class="cs-meta-chip"><i class="fa-solid fa-flask"></i> Trial Matching</span>
+                <span class="cs-meta-chip"><i class="fa-solid fa-microchip"></i> Foundation Models + Attention</span>
+                <span class="cs-meta-chip"><i class="fa-solid fa-tag"></i> Runnable Demo</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cs-body">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-lg-8">
+                <div class="cs-section reveal">
+                    <h2 class="cs-section-heading"><i class="fa-solid fa-circle-info"></i> The Problem</h2>
+                    <p>Trial teams need to check whether a patient's imaging phenotype fits an open study, across modalities. But real imaging data is sparse and unpaired: one patient has an OCT and a pathology slide, another has only a CT. Point tools read one modality at a time and simply cannot score a patient who is missing "their" input, so multimodal matching stays manual.</p>
+                    <p>This demo shows a single owned pipeline that scores a patient from whatever imaging they have, fuses it into one eligibility read, and explains how much each modality contributed, on your own or public models, with no per-scan vendor fee.</p>
+                </div>
+
+                <div class="cs-section reveal">
+                    <h2 class="cs-section-heading"><i class="fa-solid fa-diagram-project"></i> How It Works</h2>
+                    <p>Each modality is turned into a fixed-length token by its own encoder (a public foundation model in production). A learned attention pool runs over only the tokens that are present for that patient, collapses them into one representation, and a light head emits the eligibility score plus a per-modality contribution weight.</p>
+                    <p>Two design choices make it work on messy data. A <strong>missing-modality mask</strong> removes absent modalities from the attention, so a fully-paired cohort is never required. <strong>Modality dropout</strong> during training randomly hides present modalities, teaching the model to answer well from any subset it is later given.</p>
+                </div>
+
+                <div class="cs-section reveal">
+                    <h2 class="cs-section-heading"><i class="fa-solid fa-layer-group"></i> Pipeline Stages</h2>
+                    <div class="cs-workflow-grid">
+                        <div class="cs-workflow-card">
+                            <div class="cs-workflow-topline">
+                                <span class="cs-workflow-num">01</span>
+                                <span class="cs-workflow-chip">Ingest</span>
+                            </div>
+                            <h4>Any Subset of Modalities</h4>
+                            <p>Accept OCT, pathology whole-slide, and CT, singly or together. No requirement that every patient carry every modality.</p>
+                            <div class="cs-workflow-tags"><span>OCT</span><span>WSI</span><span>CT</span></div>
+                        </div>
+                        <div class="cs-workflow-card">
+                            <div class="cs-workflow-topline">
+                                <span class="cs-workflow-num">02</span>
+                                <span class="cs-workflow-chip">Encode</span>
+                            </div>
+                            <h4>Foundation Model Per Modality</h4>
+                            <p>Each stream runs through its own public foundation model to a fixed-length token. Encoders are swappable per modality.</p>
+                            <div class="cs-workflow-tags"><span>DINOv2</span><span>RETFound / UNI ready</span></div>
+                        </div>
+                        <div class="cs-workflow-card">
+                            <div class="cs-workflow-topline">
+                                <span class="cs-workflow-num">03</span>
+                                <span class="cs-workflow-chip">Fuse</span>
+                            </div>
+                            <h4>Masked Attention Pool</h4>
+                            <p>Attention runs over present tokens only, so absent modalities never break the read. Modality dropout trains for any subset.</p>
+                            <div class="cs-workflow-tags"><span>Attention</span><span>Missing-modality mask</span></div>
+                        </div>
+                        <div class="cs-workflow-card">
+                            <div class="cs-workflow-topline">
+                                <span class="cs-workflow-num">04</span>
+                                <span class="cs-workflow-chip">Score</span>
+                            </div>
+                            <h4>Compound Eligibility + Attribution</h4>
+                            <p>One eligibility probability, plus a contribution weight per modality so the result is explainable to a reviewer.</p>
+                            <div class="cs-workflow-tags"><span>Explainable</span><span>Per-modality</span></div>
+                        </div>
+                        <div class="cs-workflow-card">
+                            <div class="cs-workflow-topline">
+                                <span class="cs-workflow-num">05</span>
+                                <span class="cs-workflow-chip">Deploy</span>
+                            </div>
+                            <h4>Container Runtime, On Your Compute</h4>
+                            <p>FastAPI service plus a containerized runtime. Runs on your own hardware; data and model IP stay in-house.</p>
+                            <div class="cs-workflow-tags"><span>FastAPI</span><span>Docker / Podman</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cs-section reveal">
+                    <h2 class="cs-section-heading"><i class="fa-solid fa-chart-column"></i> Why It Wins</h2>
+                    <p>Because the pipeline reads any subset, the compound model scores every patient, while a single-modality tool can only score the subset that happens to have that one modality. That is the concrete advantage: broader coverage and a more robust read from the sparse, heterogeneous data a program actually has, on one owned platform instead of many single-purpose tools.</p>
+                </div>
+
+                <div class="cs-section reveal">
+                    <h2 class="cs-section-heading"><i class="fa-solid fa-shield-halved"></i> Honest Scope</h2>
+                    <p>The public demo runs on synthetic, PHI-free data and public model architectures; it proves the pipeline and the fusion, not a clinical claim. Clinical performance comes from registering validated, domain foundation models per modality. To claim a compound read beats single-modality on real data, the evaluation set needs some patients with more than one modality and a ground-truth label; sparse and heterogeneous is fine, fully-paired is not required. This is a decision-support prototype, not a regulated device.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="cs-sidebar reveal">
+                    <div class="cs-sidebar-block">
+                        <h5 class="cs-sidebar-heading">Scope</h5>
+                        <p>Runnable demonstration and delivery pattern for multimodal trial matching.</p>
+                    </div>
+                    <div class="cs-sidebar-block">
+                        <h5 class="cs-sidebar-heading">Focus Area</h5>
+                        <p>Multimodal imaging fusion, trial-eligibility phenotyping, explainable per-modality contribution.</p>
+                    </div>
+                    <div class="cs-sidebar-block">
+                        <h5 class="cs-sidebar-heading">Tech Stack</h5>
+                        <div class="cs-stack">
+                            <span>PyTorch</span><span>Foundation Models</span><span>Attention Fusion</span><span>FastAPI</span><span>Docker</span>
+                        </div>
+                    </div>
+                    <div class="cs-sidebar-block">
+                        <h5 class="cs-sidebar-heading">Ideal For</h5>
+                        <p>Pharma and biotech trial teams matching patients by multimodal imaging phenotype.</p>
+                    </div>
+                    <a href="/#contact" class="cs-cta-btn">
+                        Build Something Similar <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
