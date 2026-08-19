@@ -19,6 +19,26 @@
             </div>
         </div>
         <div class="row g-4 reveal portfolio-view-group view-image">
+            <!-- HistoFlow — live product demo, clickable -->
+            <div class="col-lg-4 col-md-6">
+                <div class="portfolio-item portfolio-clickable" data-bs-toggle="modal" data-bs-target="#modal-histoflow" role="button" tabindex="0">
+                    <div class="portfolio-flow-visual" aria-hidden="true">
+                        <span>WSI</span><span>Encoders</span><span>CD163 / Collagen</span><span>QC</span><span>Report</span>
+                    </div>
+                    <div class="portfolio-image-visual" aria-hidden="true">
+                        <img src="img/portfolio/histoflow_inspector.jpg" alt="HistoFlow Verify Inspector showing a CD163 heatmap over an H&amp;E whole-slide image" />
+                    </div>
+                    <div class="portfolio-meta-panel">
+                        <h6>Live whole-slide pipeline: multi-model runs, QC, and clinical reports.</h6>
+                        <div class="portfolio-meta-tools"><span>PyTorch</span><span>Airflow</span><span>Docker</span></div>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-category">Scope: Live Product &middot; Explore It Yourself</div>
+                        <div class="portfolio-title">HistoFlow &mdash; Whole-Slide AI Pipeline</div>
+                        <span class="portfolio-view-more"><i class="fa-solid fa-expand"></i> Watch &amp; Try the Live Demo</span>
+                    </div>
+                </div>
+            </div>
             <!-- Genentech — real, clickable -->
             <div class="col-lg-4 col-md-6">
                 <div class="portfolio-item portfolio-clickable" data-bs-toggle="modal" data-bs-target="#modal-genentech" role="button" tabindex="0">
@@ -122,6 +142,59 @@
                         <span class="portfolio-view-more">
                             <i class="fa-solid fa-expand"></i> View Delivery Pattern
                         </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: HistoFlow live demo -->
+    <div class="modal fade portfolio-modal view-image" id="modal-histoflow" tabindex="-1" aria-labelledby="modal-histoflow-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span class="modal-category">Scope: Live Product &middot; Public Read-Only Demo</span>
+                        <h4 class="modal-title" id="modal-histoflow-label">HistoFlow &mdash; Whole-Slide AI Pipeline</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-view-toggle" role="group" aria-label="HistoFlow modal view toggle">
+                    <button type="button" class="modal-toggle-btn" data-modal-target="#modal-histoflow" data-modal-view="flow">Flow View</button>
+                    <button type="button" class="modal-toggle-btn active" data-modal-target="#modal-histoflow" data-modal-view="image">Image View</button>
+                </div>
+                <div class="modal-flow-strip" data-modal-visual="flow" aria-hidden="true">
+                    <span>WSI Ingest</span><span>Foundation Encoders</span><span>CD163 / Collagen / CD8</span><span>HistoQC</span><span>PDF Report</span>
+                </div>
+                <div class="modal-image-strip" data-modal-visual="image" aria-hidden="true">
+                    <img src="img/portfolio/histoflow_walkthrough.gif" alt="Animated walkthrough of the HistoFlow interface: run list, Verify Inspector, and clinical reports" />
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h6><i class="fa-solid fa-circle-info"></i> Overview</h6>
+                        <p><strong>This one you can use.</strong> HistoFlow is the production HistoSuite pipeline running on real infrastructure: whole-slide H&amp;E images go through foundation-model encoders, CD163/collagen/CD8 modules, HistoQC quality control, and out to single-PDF clinical reports. The public demo is read-only &mdash; browse completed runs, open the Verify Inspector, and preview reports on a de-identified public TCGA slide.</p>
+                    </div>
+                    <div class="modal-section">
+                        <h6><i class="fa-solid fa-list-check"></i> What you can explore</h6>
+                        <ul>
+                            <li>Completed pipeline runs with per-module status</li>
+                            <li>Verify Inspector: CD163 heatmaps over H&amp;E, collagen segmentation, HistoQC masks</li>
+                            <li>Unified clinical PDF reports per case</li>
+                            <li>Cohort analytics across runs and modules</li>
+                        </ul>
+                    </div>
+                    <div class="modal-section">
+                        <h6><i class="fa-solid fa-microchip"></i> Stack</h6>
+                        <div class="modal-stack">
+                            <span>PyTorch</span><span>Airflow</span><span>Flask</span><span>React</span><span>Docker</span><span>OpenSlide</span><span>Cloudflare</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <span class="modal-org"><i class="fa-solid fa-microscope"></i> Live on BARTEK LLC infrastructure &middot; no PHI, public TCGA data</span>
+                    <div class="d-flex gap-2">
+                        <a href="https://histoflow.bartekllc.org" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-accent-outline">Open Live Demo <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
