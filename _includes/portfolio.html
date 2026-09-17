@@ -101,6 +101,28 @@
                     </div>
                 </div>
             </div>
+            <!-- Multimodal Trial-Eligibility Fusion — working demo -->
+            <div class="col-lg-4 col-md-6">
+                <div class="portfolio-item portfolio-clickable" data-bs-toggle="modal" data-bs-target="#modal-multimodal" role="button" tabindex="0">
+                    <div class="portfolio-flow-visual" aria-hidden="true">
+                        <span>OCT + WSI + CT</span><span>FM Encode</span><span>Attention Fuse</span><span>Eligibility</span>
+                    </div>
+                    <div class="portfolio-image-visual" aria-hidden="true">
+                        <div class="portfolio-flow-visual" style="height:100%"><span>OCT + WSI + CT</span><span>FM Encode</span><span>Attention Fuse</span><span>Eligibility</span></div>
+                    </div>
+                    <div class="portfolio-meta-panel">
+                        <h6>Fuse any mix of imaging modalities into one explainable trial-eligibility read.</h6>
+                        <div class="portfolio-meta-tools"><span>Fusion</span><span>Attention</span><span>FastAPI</span></div>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-category">Scope: Working Demo</div>
+                        <div class="portfolio-title">Multimodal Trial-Eligibility Fusion</div>
+                        <span class="portfolio-view-more">
+                            <i class="fa-solid fa-expand"></i> View Delivery Pattern
+                        </span>
+                    </div>
+                </div>
+            </div>
             <!-- CIMALAB ECG — coming soon -->
             <div class="col-lg-4 col-md-6">
                 <div class="portfolio-item portfolio-clickable" data-bs-toggle="modal" data-bs-target="#modal-ecg" role="button" tabindex="0">
@@ -361,6 +383,53 @@
                     <span class="modal-org"><i class="fa-solid fa-eye"></i> Ophthalmology pipeline in active design</span>
                     <div class="d-flex gap-2">
                         <a href="case-study-retinal-foundation.html" class="btn btn-sm btn-accent-outline">Full Case Study <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Multimodal Trial-Eligibility Fusion -->
+    <div class="modal fade portfolio-modal view-image" id="modal-multimodal" tabindex="-1" aria-labelledby="modal-multimodal-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span class="modal-category">Scope: Working Demo &middot; Multimodal AI for Trials</span>
+                        <h4 class="modal-title" id="modal-multimodal-label">Multimodal Trial-Eligibility Fusion</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-flow-strip" data-modal-visual="flow" aria-hidden="true">
+                    <span>OCT + WSI + CT</span><span>FM Encode</span><span>Attention Fuse</span><span>Eligibility</span><span>Attribution</span>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h6><i class="fa-solid fa-circle-info"></i> Overview</h6>
+                        <p>One pipeline fuses any mix of a patient's imaging, OCT, pathology whole-slide, CT, into a single, explainable trial-eligibility read. Missing modalities are handled by design, so no fully-paired dataset is required.</p>
+                    </div>
+                    <div class="modal-section">
+                        <h6><i class="fa-solid fa-list-check"></i> How It Works</h6>
+                        <ul>
+                            <li>Each modality encoded to a token by its own public foundation model</li>
+                            <li>Attention pools over only the modalities present for that patient</li>
+                            <li>Missing-modality mask, so sparse, unpaired data works</li>
+                            <li>Modality dropout in training teaches answers from any subset</li>
+                            <li>One eligibility score plus a per-modality contribution weight</li>
+                        </ul>
+                    </div>
+                    <div class="modal-section">
+                        <h6><i class="fa-solid fa-microchip"></i> Stack</h6>
+                        <div class="modal-stack">
+                            <span>PyTorch</span><span>Foundation Models</span><span>Attention Fusion</span><span>FastAPI</span><span>Docker</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <span class="modal-org"><i class="fa-solid fa-flask"></i> Runnable demo for pharma and biotech trial teams</span>
+                    <div class="d-flex gap-2">
+                        <a href="case-study-multimodal-fusion.html" class="btn btn-sm btn-accent-outline">Full Case Study <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>
                         <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
