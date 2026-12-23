@@ -35,3 +35,9 @@ document.querySelectorAll('dialog').forEach(d=>{
   d.addEventListener('close',()=>{if(location.hash==='#'+d.id)history.replaceState(null,'','#work')});
 });
 addEventListener('popstate',show);show();
+
+// the still logo shows at once; the moving one takes its place when it has loaded, unless the visitor asked for less motion
+const buddy=document.querySelector('.buddy');
+if(buddy&&!calm.matches){const m=new Image();m.onload=()=>buddy.querySelector('img').src=m.src;m.src='/img/mascot.webp'}
+// it jumps when pressed
+if(buddy)buddy.onclick=()=>{buddy.classList.remove('hi');void buddy.offsetWidth;buddy.classList.add('hi');setTimeout(()=>buddy.classList.remove('hi'),950)};
