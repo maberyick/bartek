@@ -41,3 +41,8 @@ const buddy=document.querySelector('.buddy');
 if(buddy&&!calm.matches){const m=new Image();m.onload=()=>buddy.querySelector('img').src=m.src;m.src='/img/mascot.webp'}
 // it jumps when pressed
 if(buddy)buddy.onclick=()=>{buddy.classList.remove('hi');void buddy.offsetWidth;buddy.classList.add('hi');setTimeout(()=>buddy.classList.remove('hi'),950)};
+
+// Details page: point at or tap a note to light up its part
+document.querySelectorAll('.stack').forEach(s=>{const L=[...s.querySelectorAll('li')],D=s.querySelectorAll('.tall i'),P=s.querySelectorAll('.tall path');let kept=-1;
+const show=k=>{s.classList.toggle('pick',k>=0);[L,D,P].forEach(g=>g.forEach((e,j)=>e.classList.toggle('on',j===k)));if(k>=0)s.style.setProperty('--y',D[k].style.top)};
+L.forEach((e,k)=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&show(k));e.addEventListener('pointerleave',v=>v.pointerType==='mouse'&&show(kept));e.addEventListener('click',()=>{kept=kept===k?-1:k;show(kept)})})});
